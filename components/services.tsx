@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import React from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import { IconCode } from '@tabler/icons-react';
 import { AnimatedPinDemo } from './animatedPin/animated';
 import { Metadata } from 'next';
 import { Vortex } from './vortex';
@@ -80,7 +81,7 @@ export function Services() {
           <CardContent className="flex flex-col p-4 md:p-6">
             <CardTitle className="mb-2 text-lg font-bold md:text-xl">Graphic Design for your Brand</CardTitle>
             <CardDescription>
-              Elevate your brands visual identity with our bespoke graphic design services, tailored to capture and
+              Elevate your brand’s visual identity with our bespoke graphic design services, tailored to capture and
               communicate your unique story.
             </CardDescription>
           </CardContent>
@@ -116,7 +117,7 @@ export function Services() {
             <CardTitle className="mb-2 text-lg font-bold md:text-xl">Devices and hardware</CardTitle>
             <CardDescription>
               We provide the hardware and devices needed to run your business smoothly at the best price. Configured to
-              server your needs.
+              serve your needs.
             </CardDescription>
           </CardContent>
           <CardSkeletonBody>
@@ -310,11 +311,8 @@ export const SkeletonOne = () => {
             repeat: Infinity,
             repeatDelay: 6,
           }}
-          className="flex-col items-start justify-center overflow-hidden px-2 font-mono text-neutral-800 dark:text-neutral-300"
         >
-          <p className="bg-transparent text-[8px]">git add .</p>
-          <p className="bg-transparent text-[8px]">git commit -m &quot;update&quot;</p>
-          <p className="bg-transparent text-[8px]">git push</p>
+          <IconCode stroke={1.5} className="h-8 w-8 text-black dark:text-white" aria-hidden="true" />
         </Container>
         <Container
           initial={{ y: 0 }}

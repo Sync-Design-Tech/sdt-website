@@ -4,16 +4,9 @@ import { PinContainer } from './AnimatedPin';
 import Image from 'next/image';
 
 export function AnimatedPinDemo() {
-  // const handleClick = (event: React.MouseEvent<Element, MouseEvent>): void => {
-  //   event.preventDefault();
-  // };
   return (
     <div className="flex h-[25rem] w-full items-baseline justify-center">
-      <PinContainer
-        title="YourDomain.com"
-        href="#"
-        // onClick={handleClick}
-      >
+      <PinContainer>
         <div className="text-neutral-8000 flex h-[20rem] w-full basis-full flex-col p-4 tracking-tight text-neutral-800 dark:text-neutral-100 sm:basis-1/2">
           <h3 className="!m-0 max-w-xs !pb-2 text-base">Put your business on the map</h3>
           <div className="!m-0 !p-0 text-base font-normal">
