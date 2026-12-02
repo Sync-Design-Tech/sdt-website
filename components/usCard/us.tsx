@@ -64,6 +64,7 @@ const team: TeamMember[] = [
     name: 'Andres Clerc',
     role: 'Graphic designer',
     bio: 'Andres is an art director and motion designer from Venezuela currently living in Paris. He is experienced working on Branding, Logo Design, Custom Lettering, Packaging and Motion Graphics. With over a decade of experience, Andres has collaborated with awesome folks in the industry such as Studio Chong, Golden Wolf, Anomaly, BBDO and JKR.',
+    linkedIn: 'https://www.linkedin.com/in/andr%C3%A9s-clerc/',
     reveal: {
       animationSpeed: 3,
       containerClassName: 'bg-red-600',
