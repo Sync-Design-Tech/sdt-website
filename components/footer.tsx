@@ -86,7 +86,9 @@ export function Footer() {
             <Logo />
           </div>
 
-          <div className="ml-2 mt-2">&copy; copyright Sync Design Tech Limited {new Date().getFullYear()}. All rights reserved.</div>
+          <div className="ml-2 mt-2">
+            &copy; copyright Sync Design Tech Limited {new Date().getFullYear()}. All rights reserved.
+          </div>
         </div>
         <div className="mt-10 grid grid-cols-2 items-start gap-10 sm:mt-0 md:mt-0 lg:grid-cols-4">
           <div className="flex w-full flex-col justify-center space-y-4">
@@ -149,11 +151,12 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <p className="inset-x-0 mt-20 bg-gradient-to-b from-neutral-50 to-neutral-200 bg-clip-text text-center text-5xl font-bold uppercase text-transparent dark:from-neutral-950 dark:to-neutral-800 md:text-9xl lg:text-[12rem] xl:text-[13rem]">
-        {/* <span style={{fontFamily:"bauhaus", fontWeight:".2rem"}}> */}
-        Sync Design
-        {/* </span> */}
-      </p>
+      <div className="mx-auto max-w-7xl md:px-8">
+        <p className="mt-16 border-t border-neutral-100 px-2 pt-8 text-xs text-neutral-500 dark:border-white/[0.1] dark:text-neutral-400">
+          Sync Design Tech Limited, registered in England and Wales, company no. 15553048. Registered office: 71-75
+          Shelton Street, Covent Garden, London WC2H 9JQ.
+        </p>
+      </div>
     </div>
   );
 }
