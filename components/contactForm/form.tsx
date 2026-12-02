@@ -25,6 +25,7 @@ export const SignupFormDemo: NextPage = () => {
 
   const recaptchaRef = useRef<ReCAPTCHA>(null);
   const [isVerified, setIsVerified] = useState(false);
+  const [showCaptchaError, setShowCaptchaError] = useState(false);
 
   async function handleCaptchaSubmission(token: string | null) {
     try {
@@ -45,6 +46,7 @@ export const SignupFormDemo: NextPage = () => {
   }
 
   const handleChange = (token: string | null) => {
+    if (token) setShowCaptchaError(false);
     handleCaptchaSubmission(token);
   };
 
@@ -82,6 +84,18 @@ export const SignupFormDemo: NextPage = () => {
     }
   }
 
+  const submitForm = handleSubmit(onSubmit);
+
+  // The captcha message shows only once someone tries to send without completing it.
+  function handleFormSubmit(event: React.FormEvent<HTMLFormElement>) {
+    if (!isVerified) {
+      event.preventDefault();
+      setShowCaptchaError(true);
+      return;
+    }
+    void submitForm(event);
+  }
+
   const calOptions = useCalEmbed({
     namespace: CONSTANTS.CALCOM_NAMESPACE,
     styles: {
@@ -100,7 +114,7 @@ export const SignupFormDemo: NextPage = () => {
         We want to hear from you! Please fill out the form below and we will get back to you as soon as possible.
       </p>
 
-      <form className="my-8" onSubmit={handleSubmit(onSubmit)}>
+      <form className="my-8" onSubmit={handleFormSubmit}>
         <div className="mb-4 flex flex-col space-y-2 md:flex-row md:space-x-2 md:space-y-0">
           <LabelInputContainer>
             <Label htmlFor="given_name">First name</Label>
@@ -123,7 +137,12 @@ export const SignupFormDemo: NextPage = () => {
         </div>
         <LabelInputContainer className="mb-4">
           <Label htmlFor="email">Email Address</Label>
-          <Input id="email" placeholder="your-email@domain.com" type="email" {...register('email', { required: true })} />
+          <Input
+            id="email"
+            placeholder="your-email@domain.com"
+            type="email"
+            {...register('email', { required: true })}
+          />
         </LabelInputContainer>
         <LabelInputContainer className="mb-4">
           <Label htmlFor="phone">Phone Number</Label>
@@ -141,22 +160,19 @@ export const SignupFormDemo: NextPage = () => {
             onChange={handleChange}
             onExpired={handleExpired}
           />
-        </div>
-        <div className="group relative">
-          <button
-            className="group/btn relative block h-10 w-full rounded-md bg-gradient-to-br from-black to-neutral-600 font-medium text-white shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:bg-zinc-800 dark:from-zinc-900 dark:to-zinc-900 dark:shadow-[0px_1px_0px_0px_var(--zinc-800)_inset,0px_-1px_0px_0px_var(--zinc-800)_inset]"
-            type="submit"
-            disabled={!isVerified}
-          >
-            Contact us &rarr;
-            <BottomGradient />
-          </button>
-          {!isVerified && (
-            <div className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 transform rounded bg-black px-2 py-1 text-xs text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-              Captcha required
-            </div>
+          {showCaptchaError && (
+            <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">
+              Please complete the captcha before sending.
+            </p>
           )}
         </div>
+        <button
+          className="group/btn relative block h-10 w-full rounded-md bg-gradient-to-br from-black to-neutral-600 font-medium text-white shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:bg-zinc-800 dark:from-zinc-900 dark:to-zinc-900 dark:shadow-[0px_1px_0px_0px_var(--zinc-800)_inset,0px_-1px_0px_0px_var(--zinc-800)_inset]"
+          type="submit"
+        >
+          Contact us &rarr;
+          <BottomGradient />
+        </button>
 
         <div className="my-8 h-[1px] w-full bg-gradient-to-r from-transparent via-neutral-300 to-transparent dark:via-neutral-700" />
       </form>
