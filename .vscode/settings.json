@@ -4,9 +4,9 @@
   "editor.formatOnPaste": false,
   "editor.formatOnType": false,
   "editor.codeActionsOnSave": {
-    "source.fixAll": false,
-    "source.organizeImports": false,
-    "source.addMissingImports": false
+    "source.fixAll": "never",
+    "source.organizeImports": "never",
+    "source.addMissingImports": "never"
   },
   "editor.autoClosingBrackets": "never",
   "editor.autoClosingQuotes": "never",
