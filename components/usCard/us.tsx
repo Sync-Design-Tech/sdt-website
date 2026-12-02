@@ -33,9 +33,9 @@ const team: TeamMember[] = [
     reveal: { animationSpeed: 5.1, containerClassName: 'bg-emerald-900', colors: [[0, 73, 183]] },
   },
   {
-    name: 'Alvina Harutyunyan',
+    name: 'Alwina Harutyunyan',
     role: 'Front-End Developer',
-    bio: 'Alvina is a Front-End Developer and Graphic Artist from Armenia, blending her strong technical skills with a sharp artistic vision. She excels at creating intuitive, visually striking interfaces that not only function seamlessly but also tell a brand’s story through design.',
+    bio: 'Alwina is a Front-End Developer and Graphic Artist from Armenia, blending her strong technical skills with a sharp artistic vision. She excels at creating intuitive, visually striking interfaces that not only function seamlessly but also tell a brand’s story through design.',
     linkedIn: 'https://www.linkedin.com/in/alwina-harutyunyan/',
     reveal: { animationSpeed: 3, containerClassName: 'bg-purple-700', colors: [[255, 215, 0]] },
   },
